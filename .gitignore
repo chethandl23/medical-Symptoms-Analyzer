@@ -1,3 +1,18 @@
+# Ignore virtual environment
+medas/
 venv/
-.env
-main.py
+env/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore IDE/editor configs
+.vscode/
+.idea/
+
+# Ignore OS junk
+.DS_Store
+Thumbs.db

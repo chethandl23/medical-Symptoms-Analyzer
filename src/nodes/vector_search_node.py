@@ -20,7 +20,7 @@ class DiseaseRAG:
         self.csv_path = csv_path
         self.vector_db_path = vector_db_path
 
-        # 1️⃣ Initialize & store embeddings (same model for retrieval + scoring)
+        # Initialize & store embeddings (same model for retrieval + scoring)
         self.embeddings = HuggingFaceEmbeddings(
             model_name="sentence-transformers/all-mpnet-base-v2",
             model_kwargs={"device": "cpu", "trust_remote_code": True},

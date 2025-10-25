@@ -25,7 +25,7 @@ def is_medicine_request(text: str) -> bool:
     return any(k in text.lower() for k in keywords)
 
 
-# 👇 Initialize LangGraph app only once
+# Initialize LangGraph app only once
 if 'diagnosis_graph' not in st.session_state:
     with st.spinner("Initializing LangGraph agent..."):
         # Dummy wrapper class to hold the graph object with setup_graph
@@ -41,7 +41,7 @@ if 'diagnosis_graph' not in st.session_state:
         st.session_state.diagnosis_graph = GraphWrapper().app
 
 
-# 👇 Initialize chat history
+# Initialize chat history
 if 'chat_history' not in st.session_state:
     st.session_state.chat_history = []
 
@@ -79,20 +79,20 @@ if user_input:
                 "messages": []
             }
 
-            # 🔗 Run LangGraph
+            # Run LangGraph
             result: AgentState = st.session_state.diagnosis_graph.invoke(init_state)
 
             # 💬 Show final response
             st.markdown(result["final_response"])
 
-            with st.expander("🔍 Processing Details"):
+            with st.expander("Processing Details"):
                 col1, col2 = st.columns(2)
                 with col1:
-                    st.subheader("🧠 Extracted Symptoms")
+                    st.subheader("Extracted Symptoms")
                     for s in result["extracted_symptoms"]:
                         st.write(f"- {s}")
                 with col2:
-                    st.subheader("📊 Internal Info")
+                    st.subheader("Internal Info")
                     st.write(f"**Similarity Score:** {result['similarity_score']:.2f}")
                     st.write(f"**Retry Count:** {result['retry_count']}")
                     st.write(f"**Disease Found:** {result['retrieved_disease'].get('name', 'N/A')}")
@@ -122,6 +122,6 @@ if user_input:
                         "content": med_response
                     })
 
-if st.button("🧹 Clear Chat History"):
+if st.button("Clear Chat History"):
     st.session_state.chat_history = []
     st.rerun()
